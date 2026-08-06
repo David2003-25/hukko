@@ -14,7 +14,7 @@ public class Espada implements Arma{
     @Override
     public int calcularDaño(int dañoPersonaje, int armadura) {
         int dañoReal = this.daño + dañoPersonaje;
-        return (Math.random() < probCritico) ? (dañoReal * critico) - (armadura - penetracion) : dañoReal - (armadura - penetracion);
+        return (Math.random()*100 < probCritico) ? (dañoReal * critico) - (armadura - penetracion) : dañoReal - (armadura - penetracion);
     }
     
     //Getter 
