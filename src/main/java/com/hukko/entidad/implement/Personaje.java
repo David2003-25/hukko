@@ -38,7 +38,19 @@ public class Personaje implements Entidad{
         this.arma = arma;
     }
 
-    
+    public int ExpRequerida(){
+        return 100*(this.nivel*this.nivel);
+    }
+
+    public void actNivelExp(int expEnemy) {
+        this.cantidad_exp+=expEnemy;
+        while (this.cantidad_exp >= ExpRequerida()) {
+            int expReq= ExpRequerida();
+            this.nivel+=1;
+            this.cantidad_exp -= expReq;
+        }
+    }
+
 
     //Getter
 
